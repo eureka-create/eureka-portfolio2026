@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth bg-[#060608]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER PORTFOLIO | INDEPENDENT MATRIX</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* 🍏 纯正苹果原生字体族 */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+            letter-spacing: -0.01em;
+        }
+        
+        /* 苹果官方等宽字体栈 */
+        .tech-mono { 
+            font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace; 
+            letter-spacing: 0.06em;
+        }
+        
+        /* 3D 核心舞台空间 */
+        .stage-3d { 
+            perspective: 1600px; 
+            perspective-origin: center 50%; 
+        }
+        .carousel-track { 
+            transform-style: preserve-3d; 
+            cursor: grab;
+        }
+        .carousel-track:active { cursor: grabbing; }
+        .carousel-item { 
+            position: absolute; 
+            left: 50%; 
+            top: 50%; 
+            transform-origin: center center; 
+            will-change: transform, opacity, filter;
+            backface-visibility: visible;
+        }
+        
+        /* 下拉菜单高阶过渡剪裁 */
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.4s ease;
+            opacity: 0;
+        }
+        .dropdown-content.open {
+            opacity: 1;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #060608; }
+        ::-webkit-scrollbar-thumb { background: #1f1f2e; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-[#060608] text-zinc-100 selection:bg-purple-500 selection:text-black antialiased overflow-x-hidden">
+
+    <!-- 1. 顶部导航 (Apple 经典暗黑毛玻璃) -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-900 bg-zinc-950/60 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="tech-mono text-xs font-medium text-zinc-400 hover:text-purple-400 transition-colors">[ EUREKA DESIGN PORTFOLIO.2026 ]</a>
+            <nav class="flex space-x-8 text-xs tech-mono">
+                <a href="#" class="text-purple-400">SHOWCASE.</a>
+                <a href="#projects-detail" class="text-zinc-400 hover:text-zinc-100 transition-colors">INDEX.</a>
+                <a href="#about" class="text-zinc-400 hover:text-zinc-100 transition-colors">ABOUT.</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. 第一板块：主页核心交互区 (3D轮播完全独立) -->
+    <section class="relative min-h-screen w-full flex flex-col justify-between pt-44 overflow-hidden select-none">
+        
+        <!-- 背景环境晕染暗光 -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[140px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl w-full mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 z-10 relative items-center">
+            <!-- 【左侧分栏】：大呼吸感排版文案舱 -->
+            <div class="lg:col-span-7 space-y-10 text-left">
+                
+                <!-- 名字与个人宣言区域 -->
+                <div class="space-y-5 md:space-y-7">
+                    <div class="tech-mono text-xs text-purple-500 tracking-widest uppercase font-bold">// INDUSTRIAL DESIGNER</div>
+                    
+                    <!-- 1. 只有名字加粗 -->
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-zinc-100">
+                        陈韵琴 <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-zinc-500">Eureka</span>
+                    </h1>
+                    
+                    <!-- 2. 个人宣言：标准斜体、常规粗细、行距深度拉宽 -->
+                    <p class="text-2xl md:text-4xl italic font-normal text-zinc-300 leading-[1.65] tracking-wide">
+                        用克制美学重塑<br class="hidden sm:inline"/>人机交互未来
+                    </p>
+                </div>
+                
+                <p class="text-sm md:text-base text-zinc-400 font-light leading-loose tracking-wide max-w-xl">
+                    专注硬核科技实体与数字化交互的工业设计师。主张用极其冷静的工业美学与严谨的硬件解构，将真实世界的繁复逻辑转化为纯粹、直观、沉浸式的人机交互图景。
+                </p>
+                
+                <div class="pt-8 flex flex-col sm:flex-row sm:items-center gap-8 border-t border-zinc-900">
+                    <div class="space-y-3 tech-mono text-xs tracking-wider">
+                        <div class="flex items-center gap-3">
+                            <span class="text-purple-400/80 font-bold w-16">WECHAT:</span> 
+                            <span class="text-zinc-300 font-medium">EEEEEEureka</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-purple-400/80 font-bold w-16">PHONE:</span> 
+                            <span class="text-zinc-300 font-medium">+86 198-4267-2617</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#projects-detail" class="inline-flex items-center justify-center bg-zinc-100 text-black px-6 py-3.5 rounded-lg text-xs font-semibold tech-mono hover:bg-purple-400 hover:text-black transition-all duration-300 sm:ml-auto group shadow-lg">
+                        BROWSE MATRIX 
+                        <svg class="w-3.5 h-3.5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 【右侧分栏】：个人肖像 -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-850 shadow-2xl relative group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-30 z-10"></div>
+                    <!-- 将你的图片 791782283364_.pic.jpg 放入网页同级目录下并改名为 avatar.jpg 即可正常显示 -->
+                    <img src="avatar.jpg" alt="Eureka Profile" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-700 ease-out" draggable="false" />
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D 互动舞台区 -->
+        <div id="stageContainer" class="stage-3d relative w-full h-[45vh] flex items-center justify-center my-36 touch-none">
+            <div id="carouselTrack" class="carousel-track relative w-full h-full flex items-center justify-center">
+                
+                <!-- 卡片 01 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="0">
+                    <div onclick="handleCarouselCardClick(0)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors duration-300">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                        </div>
+                        <div class="mt-2">
+                            <span class="tech-mono text-[10px] text-zinc-600">01 / PRODUCT</span>
+                            <h3 class="text-sm font-normal text-zinc-200 group-hover:text-purple-400 transition-colors mt-0.5">AeroSonics 耳机</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片 02 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="1">
+                    <div onclick="handleCarouselCardClick(1)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors duration-300">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                        </div>
+                        <div class="mt-2">
+                            <span class="tech-mono text-[10px] text-zinc-600">02 / DEVICE</span>
+                            <h3 class="text-sm font-normal text-zinc-200 group-hover:text-purple-400 transition-colors mt-0.5">Chronos 智能终端</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片 03 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="2">
+                    <div onclick="handleCarouselCardClick(2)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors duration-300">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                        </div>
+                        <div class="mt-2">
+                            <span class="tech-mono text-[10px] text-zinc-600">03 / AUDIO</span>
+                            <h3 class="text-sm font-normal text-zinc-200 group-hover:text-purple-400 transition-colors mt-0.5">CyberMic 麦克风</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片 04 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="3">
+                    <div onclick="handleCarouselCardClick(3)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors duration-300">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                        </div>
+                        <div class="mt-2">
+                            <span class="tech-mono text-[10px] text-zinc-600">04 / INTERACTIVE</span>
+                            <h3 class="text-sm font-normal text-zinc-200 group-hover:text-purple-400 transition-colors mt-0.5">Spectra 控制台</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片 05 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="4">
+                    <div onclick="handleCarouselCardClick(4)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90" draggable="false" /></div>
+                        <div class="mt-2"><span class="tech-mono text-[10px] text-zinc-600">05 / WEARABLE</span><h3 class="text-sm font-normal text-zinc-200 mt-0.5">赛博概念腕表</h3></div>
+                    </div>
+                </div>
+                <!-- 卡片 06 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="5">
+                    <div onclick="handleCarouselCardClick(5)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90" draggable="false" /></div>
+                        <div class="mt-2"><span class="tech-mono text-[10px] text-zinc-600">06 / ECOSYSTEM</span><h3 class="text-sm font-normal text-zinc-200 mt-0.5">智能家居中枢</h3></div>
+                    </div>
+                </div>
+                <!-- 卡片 07 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="6">
+                    <div onclick="handleCarouselCardClick(6)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800"><img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90" draggable="false" /></div>
+                        <div class="mt-2"><span class="tech-mono text-[10px] text-zinc-600">07 / OPTICS</span><h3 class="text-sm font-normal text-zinc-200 mt-0.5">全息投影透镜</h3></div>
+                    </div>
+                </div>
+                <!-- 卡片 08 -->
+                <div class="carousel-item w-[220px] md:w-[280px] aspect-[3/4] -ml-[110px] md:-ml-[140px] -mt-[146px] md:-mt-[186px]" data-index="7">
+                    <div onclick="handleCarouselCardClick(7)" class="w-full h-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex flex-col justify-between group hover:border-purple-500/40 transition-colors">
+                        <div class="w-full aspect-square bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-90" draggable="false" /></div>
+                        <div class="mt-2"><span class="tech-mono text-[10px] text-zinc-600">08 / MATERIAL</span><h3 class="text-sm font-normal text-zinc-200 mt-0.5">流体金属表面研究</h3></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 底部控制栏 -->
+        <div class="z-10 w-full max-w-md mx-auto flex flex-col items-center mt-6 pb-16 px-6">
+            <div class="flex items-center justify-between w-full border border-zinc-900 bg-zinc-950/80 backdrop-blur rounded-full px-6 py-3">
+                <button onclick="navigateBtn(-1)" class="tech-mono text-xs text-zinc-500 hover:text-purple-400 transition-colors">⌥ PREV</button>
+                <div id="carouselIndicator" class="tech-mono text-xs text-purple-500 tracking-widest font-light">PROJECT [1 / 8]</div>
+                <button onclick="navigateBtn(1)" class="tech-mono text-xs text-zinc-500 hover:text-purple-400 transition-colors">NEXT ⌥</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 三大矩阵分类卡片区 (完全独立，独占排他性展开) -->
+    <section id="projects-detail" class="py-24 px-6 max-w-7xl mx-auto border-t border-zinc-900 scroll-mt-20">
+        <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <span class="tech-mono text-xs text-purple-500 font-bold">// DESIGN MATRIX INDEX</span>
+                <h2 class="text-2xl md:text-3xl font-light text-zinc-100 mt-2">专栏架构与项目索引</h2>
+            </div>
+            <p class="text-zinc-500 text-xs max-w-xs leading-relaxed tech-mono">
+                Click a category card to expand project registry. Each card behaves independently from the 3D showcase above with an auto-collapse accordian flow.
+            </p>
+        </div>
+        
+        <!-- 3列响应式分类卡片容器 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            
+            <!-- 📂 分类卡片 01: 落地量产项目 -->
+            <div onclick="toggleDropdown('cat-mass-production')" class="cursor-pointer group relative border border-zinc-850 bg-zinc-950/40 rounded-2xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_0_50px_rgba(168,85,247,0.15)] flex flex-col justify-between min-h-[180px]">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="tech-mono text-xs text-purple-400">[ CATEGORY_01 ]</span>
+                        <!-- 旋转箭头 -->
+                        <svg id="cat-mass-production-arrow" class="w-4 h-4 text-zinc-600 group-hover:text-purple-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-medium text-zinc-100 mt-4">落地量产项目</h3>
+                    <p class="text-xs text-zinc-500 font-light leading-relaxed mt-2">已成功跨越工程、供应链与CMF壁垒的市场化商业实体硬件作品。</p>
+                </div>
+                
+                <!-- 下拉二级微型菜单 -->
+                <div id="cat-mass-production" class="dropdown-content w-full" onclick="event.stopPropagation();">
+                    <ul class="border-t border-zinc-900 pt-4 space-y-3.5 text-xs tech-mono">
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ AeroSonics 降噪耳机</span><span class="text-[10px] text-zinc-600">[ MASS ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ Chronos 智能终端</span><span class="text-[10px] text-zinc-600">[ MASS ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ CyberMic 麦克风</span><span class="text-[10px] text-zinc-600">[ MASS ]</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 📂 分类卡片 02: 预研概念项目 -->
+            <div onclick="toggleDropdown('cat-advanced-concept')" class="cursor-pointer group relative border border-zinc-850 bg-zinc-950/40 rounded-2xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_0_50px_rgba(168,85,247,0.15)] flex flex-col justify-between min-h-[180px]">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="tech-mono text-xs text-purple-400">[ CATEGORY_02 ]</span>
+                        <svg id="cat-advanced-concept-arrow" class="w-4 h-4 text-zinc-600 group-hover:text-purple-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-medium text-zinc-100 mt-4">预研概念项目</h3>
+                    <p class="text-xs text-zinc-500 font-light leading-relaxed mt-2">探索下一代前沿人机交互（HMI）、颠覆性外观架构与超现实场景实验。</p>
+                </div>
+                
+                <div id="cat-advanced-concept" class="dropdown-content w-full" onclick="event.stopPropagation();">
+                    <ul class="border-t border-zinc-900 pt-4 space-y-3.5 text-xs tech-mono">
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ Spectra 车载控制台</span><span class="text-[10px] text-zinc-600">[ HMI ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ 赛博概念智能腕表</span><span class="text-[10px] text-zinc-600">[ CONCEPT ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ 全息投影光学透镜</span><span class="text-[10px] text-zinc-600">[ OPTICS ]</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 📂 分类卡片 03: 设计策略研究 -->
+            <div onclick="toggleDropdown('cat-strategy-research')" class="cursor-pointer group relative border border-zinc-850 bg-zinc-950/40 rounded-2xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_0_50px_rgba(168,85,247,0.15)] flex flex-col justify-between min-h-[180px]">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="tech-mono text-xs text-purple-400">[ CATEGORY_03 ]</span>
+                        <svg id="cat-strategy-research-arrow" class="w-4 h-4 text-zinc-600 group-hover:text-purple-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-medium text-zinc-100 mt-4">设计策略研究</h3>
+                    <p class="text-xs text-zinc-500 font-light leading-relaxed mt-2">包含深度的设计白皮书、行业CMF演进趋势及复杂物联网产品生态的研究。</p>
+                </div>
+                
+                <div id="cat-strategy-research" class="dropdown-content w-full" onclick="event.stopPropagation();">
+                    <ul class="border-t border-zinc-900 pt-4 space-y-3.5 text-xs tech-mono">
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ 智慧物联网全场景中枢</span><span class="text-[10px] text-zinc-600">[ ECOLOGY ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ 流体金属涂层表面工艺</span><span class="text-[10px] text-zinc-600">[ CMF.LAB ]</span></a></li>
+                        <li><a href="#" class="flex items-center justify-between text-zinc-400 hover:text-purple-400 hover:translate-x-1 transition-all duration-200"><span>→ 2026人机交互范式白皮书</span><span class="text-[10px] text-zinc-600">[ REPORT ]</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Bento Grid「ABOUT」个人详情区 -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto border-t border-zinc-900 scroll-mt-20">
+        <div class="mb-16 flex items-center justify-between">
+            <span class="tech-mono text-xs text-zinc-500">// DESIGNER PROFILE</span>
+            <span class="tech-mono text-[10px] text-purple-500/80 bg-purple-950/30 border border-purple-900/50 rounded-full px-3 py-1">V3.RELEASE.2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 个人理念 -->
+            <div class="md:col-span-2 bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-850 rounded-2xl p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden group">
+                <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-purple-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/10 transition-colors duration-500"></div>
+                <div>
+                    <span class="tech-mono text-[10px] text-purple-400 font-medium uppercase tracking-widest">01 / PHILOSOPHY</span>
+                    <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-100 mt-6 leading-tight max-w-xl">
+                        “好的设计应该是<span class="text-purple-400">隐形的内燃机</span>，外表克制冷静，内部却用完美的工程逻辑为交互提供澎湃动力。”
+                    </h3>
+                </div>
+                <p class="text-xs text-zinc-500 font-light mt-6 tech-mono">// LESS, BUT MORE TECHNICAL.</p>
+            </div>
+
+            <!-- 荣誉奖项 -->
+            <div class="bg-zinc-900/60 border border-zinc-850 rounded-2xl p-8 flex flex-col justify-between">
+                <div>
+                    <span class="tech-mono text-[10px] text-zinc-500 font-medium uppercase tracking-widest">02 / HONORS & AWARDS</span>
+                    <div class="mt-6 space-y-4">
+                        <div class="border-b border-zinc-850 pb-2">
+                            <div class="text-sm font-medium text-zinc-200">红点设计奖 (Red Dot) · 最佳设计奖</div>
+                            <div class="tech-mono text-[10px] text-zinc-500 mt-0.5">2025 / CONCEPT HARDWARE</div>
+                        </div>
+                        <div class="border-b border-zinc-850 pb-2">
+                            <div class="text-sm font-medium text-zinc-200">iF 设计奖 (iF Design) · 金奖</div>
+                            <div class="tech-mono text-[10px] text-zinc-500 mt-0.5">2024 / HMI SMART SYSTEM</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium text-zinc-200">中国设计智造大奖 (DIA) · 银奖</div>
+                            <div class="tech-mono text-[10px] text-zinc-500 mt-0.5">2023 / INDUSTRIAL EQUIPMENT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技能栈 -->
+            <div class="bg-zinc-900/60 border border-zinc-850 rounded-2xl p-8 flex flex-col justify-between">
+                <div>
+                    <span class="tech-mono text-[10px] text-zinc-500 font-medium uppercase tracking-widest">03 / SKILL STACK</span>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs bg-zinc-950 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-md tech-mono">Industrial Design</span>
+                        <span class="text-xs bg-zinc-950 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-md tech-mono">CMF Engineering</span>
+                        <span class="text-xs bg-zinc-950 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-md tech-mono">Rhino / Keyshot</span>
+                        <span class="text-xs bg-purple-950/40 border border-purple-900/60 text-purple-300 px-3 py-1.5 rounded-md tech-mono">3D HMI Prototyping</span>
+                    </div>
+                </div>
+                <div class="text-[11px] text-zinc-500 font-light mt-6 leading-relaxed">具备打通硬件外壳到屏幕UI全链路能力。</div>
+            </div>
+
+            <!-- 兴趣照片墙 -->
+            <div class="md:col-span-2 bg-zinc-900/30 border border-zinc-850 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="tech-mono text-[10px] text-zinc-500 font-medium uppercase tracking-widest">04 / LIFE & INSPIRATIONS</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+                        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-850 group">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-500" />
+                            <div class="absolute bottom-3 left-3 bg-zinc-950/80 backdrop-blur px-2.5 py-1 rounded text-[10px] text-zinc-300 tech-mono">街头纪实摄影</div>
+                        </div>
+                        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-850 group">
+                            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-500" />
+                            <div class="absolute bottom-3 left-3 bg-zinc-950/80 backdrop-blur px-2.5 py-1 rounded text-[10px] text-zinc-300 tech-mono">复古机械客制化</div>
+                        </div>
+                        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-850 group">
+                            <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-500" />
+                            <div class="absolute bottom-3 left-3 bg-zinc-950/80 backdrop-blur px-2.5 py-1 rounded text-[10px] text-zinc-300 tech-mono">赛博朋克电子乐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-zinc-950 text-center">
+        <p class="tech-mono text-[10px] text-zinc-700">© 2026 EUREKA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- 核心交互逻辑脚本 -->
+    <script>
+        var track = document.getElementById('carouselTrack');
+        var stage = document.getElementById('stageContainer');
+        var items = document.querySelectorAll('.carousel-item');
+        var totalItems = items.length;
+        var anglePerItem = 360 / totalItems;
+
+        var currentAngle = 0;       
+        var targetAngle = 0;        
+        var isDragging = false;
+        var startX = 0;
+        var startAngle = 0;
+        var lastInteractionTime = Date.now();
+        
+        var autoRotateSpeed = 0.05;  
+        var autoRotateDelay = 3500;  
+        var dragSensitivity = 0.25;  
+        var lerpFactor = 0.08;       
+
+        function getRadius() { return window.innerWidth < 768 ? 240 : 450; }
+
+        function initCarousel() {
+            var radius = getRadius();
+            for (var i = 0; i < items.length; i++) {
+                var itemAngle = i * anglePerItem;
+                items[i].style.transform = 'rotateY(' + itemAngle + 'deg) translateZ(' + radius + 'px)';
+            }
+        }
+
+        // 📂 核心升级：排他性手风琴式下拉控制
+        function toggleDropdown(categoryId) {
+            const allCategories = ['cat-mass-production', 'cat-advanced-concept', 'cat-strategy-research'];
+            
+            allCategories.forEach(id => {
+                const content = document.getElementById(id);
+                const arrow = document.getElementById(id + '-arrow');
+                
+                if (id === categoryId) {
+                    if (content.classList.contains('open')) {
+                        content.style.maxHeight = null;
+                        content.classList.remove('mt-4', 'open');
+                        if (arrow) arrow.classList.remove('rotate-180');
+                    } else {
+                        content.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        content.classList.add('mt-4');
+                        if (arrow) arrow.classList.add('rotate-180');
+                    }
+                } else {
+                    content.style.maxHeight = null;
+                    content.classList.remove('mt-4', 'open');
+                    if (arrow) arrow.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        // 🔄 核心升级：3D轮播卡片独立点击定位逻辑
+        function handleCarouselCardClick(cardIndex) {
+            if (isDragging) return;
+            lastInteractionTime = Date.now();
+
+            var currentIndex = Math.round(-targetAngle / anglePerItem);
+            var currentActive = ((currentIndex % totalItems) + totalItems) % totalItems;
+            
+            var diff = cardIndex - currentActive;
+            if (diff > totalItems / 2) diff -= totalItems;
+            if (diff < -totalItems / 2) diff += totalItems;
+            
+            targetAngle -= diff * anglePerItem;
+        }
+
+        // 3D 物理交互及渲染 Loop 保持稳定运行
+        function startDrag(e) {
+            isDragging = true;
+            lastInteractionTime = Date.now();
+            startX = e.clientX || e.touches[0].clientX;
+            startAngle = targetAngle;
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            lastInteractionTime = Date.now();
+            var currentX = e.clientX || e.touches[0].clientX;
+            var deltaX = currentX - startX;
+            targetAngle = startAngle + deltaX * dragSensitivity;
+            if (e.touches && Math.abs(deltaX) > 5) { e.preventDefault(); }
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            lastInteractionTime = Date.now();
+            var snappedIndex = Math.round(-targetAngle / anglePerItem);
+            targetAngle = -snappedIndex * anglePerItem;
+        }
+
+        function navigateBtn(direction) {
+            lastInteractionTime = Date.now();
+            var currentIndex = Math.round(-targetAngle / anglePerItem);
+            currentIndex += direction;
+            targetAngle = -currentIndex * anglePerItem;
+        }
+
+        function renderLoop() {
+            var now = Date.now();
+            if (!isDragging && (now - lastInteractionTime > autoRotateDelay)) { targetAngle -= autoRotateSpeed; }
+            currentAngle += (targetAngle - currentAngle) * lerpFactor;
+            track.style.transform = 'rotateY(' + currentAngle + 'deg)';
+
+            for (var i = 0; i < items.length; i++) {
+                var cardWorldAngle = (i * anglePerItem + currentAngle) % 360;
+                if (cardWorldAngle < 0) cardWorldAngle += 360;
+                var angleDiff = Math.min(cardWorldAngle, 360 - cardWorldAngle);
+
+                if (angleDiff < 22.5) {
+                    items[i].style.opacity = '1';
+                    items[i].style.filter = 'grayscale(0%) blur(0px)';
+                    items[i].style.boxShadow = '0 25px 50px -12px rgba(168, 85, 247, 0.45)';
+                    items[i].style.pointerEvents = 'auto';
+                    items[i].style.zIndex = '20';
+                } else if (angleDiff < 90) {
+                    var factor = (angleDiff - 22.5) / 67.5; 
+                    items[i].style.opacity = (1 - factor * 0.45).toString(); 
+                    items[i].style.filter = 'grayscale(' + (factor * 50) + '%) blur(' + (factor * 0.5) + 'px)';
+                    items[i].style.boxShadow = 'none';
+                    items[i].style.pointerEvents = 'none';
+                    items[i].style.zIndex = '10';
+                } else {
+                    var factor = (angleDiff - 90) / 90; 
+                    items[i].style.opacity = (0.55 - factor * 0.3).toString(); 
+                    items[i].style.filter = 'grayscale(80%) blur(1.5px)';
+                    items[i].style.boxShadow = 'none';
+                    items[i].style.pointerEvents = 'none';
+                    items[i].style.zIndex = '1';
+                }
+            }
+
+            var floatIndex = (-currentAngle / anglePerItem) % totalItems;
+            if (floatIndex < 0) floatIndex += totalItems;
+            var activeTarget = Math.round(floatIndex) % totalItems;
+            document.getElementById('carouselIndicator').innerText = 'PROJECT [' + (activeTarget + 1) + ' / ' + totalItems + ']';
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        stage.addEventListener('mousedown', startDrag);
+        window.addEventListener('mousemove', drag);
+        window.addEventListener('mouseup', endDrag);
+        stage.addEventListener('touchstart', startDrag, { passive: false });
+        window.addEventListener('touchmove', drag, { passive: false });
+        window.addEventListener('touchend', endDrag);
+        window.addEventListener('resize', function() { initCarousel(); });
+
+        initCarousel();
+        renderLoop();
+    </script>
+</body>
+</html>
